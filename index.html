@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Pulse — Edge &amp; Serverless Latency Telemetry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <!-- TOP BAR -->
+    <header class="glass topbar">
+      <div class="brand-group">
+        <div class="logo-badge" aria-hidden="true">⚡</div>
+        <div>
+          <div class="title-row">
+            <h1 class="title">API Pulse</h1>
+            <span class="version-pill">v1.0 • LOCAL-FIRST</span>
+          </div>
+          <p class="subtitle">Real-time HTTP health, cold-start &amp; latency telemetry</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-primary" id="btnPingAll">Ping All</button>
+        <button class="btn btn-ghost" id="btnAutoPing">Auto: OFF</button>
+        <button class="btn btn-ghost" id="btnExport">Export JSON</button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW METRICS -->
+    <section class="stats-grid" aria-label="Telemetry Summary">
+      <div class="glass stat-card">
+        <span class="stat-label">Monitored Endpoints</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-label">Healthy / Online</span>
+        <strong class="stat-value text-green" id="statHealthy">0</strong>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-label">Global Avg Latency</span>
+        <strong class="stat-value text-blue" id="statAvgMs">—</strong>
+      </div>
+    </section>
+
+    <!-- ADD ENDPOINT FORM -->
+    <section class="glass form-panel" aria-label="Add Endpoint">
+      <form id="addForm" class="form-grid">
+        <div class="field">
+          <label for="epName">Service Label</label>
+          <input type="text" id="epName" placeholder="e.g. Render FastAPI Backend" required />
+        </div>
+        <div class="field">
+          <label for="epUrl">Endpoint URL</label>
+          <input type="url" id="epUrl" placeholder="https://api.example.com/health" required />
+        </div>
+        <div class="field">
+          <label for="epMethod">Method</label>
+          <select id="epMethod">
+            <option value="GET">GET</option>
+            <option value="HEAD">HEAD</option>
+          </select>
+        </div>
+        <div class="field field-submit">
+          <label class="sr-only" for="btnSubmit">Add</label>
+          <button type="submit" id="btnSubmit" class="btn btn-accent">+ Add Target</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TELEMETRY FEED -->
+    <section id="endpointList" class="endpoint-list" aria-live="polite"></section>
+
+    <footer class="footer">
+      <span>Zero-backend telemetry • Data persisted locally in <code>localStorage</code></span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
